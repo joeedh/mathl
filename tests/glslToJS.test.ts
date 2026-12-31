@@ -46,4 +46,6 @@ void main() {
 
   expect(result.inputs).toMatchSnapshot()
   expect(result.outputs).toMatchSnapshot()
-})
+  // without a localStorage.json (a clean checkout) this first compiles the whole builtin library,
+  // which takes longer than the default 5 seconds on a slow machine
+}, 30000)
